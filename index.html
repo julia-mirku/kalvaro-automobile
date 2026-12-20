@@ -638,7 +638,26 @@ html body h2{-webkit-hyphens:manual;hyphens:manual}   /* V6 24.11: keine Silbent
 /* 24.11 Tablet: Kopfzeile passt auch bei 1024 */
 @media (min-width:1021px) and (max-width:1240px){.nav{gap:2px}.nav a{font-size:14px;letter-spacing:.06em;padding:8px 8px;white-space:nowrap}.kopf .tel{font-size:15px;padding:0 14px;white-space:nowrap}.logo{flex:none}}
 </style>
-<style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style></head>
+<style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style><style id="szene-20-12">
+.tor-lauf{display:none!important}
+.hero.hero-text .links{display:none}
+.szene{position:relative;height:calc(100svh - var(--kh,70px));min-height:520px;max-height:1200px;overflow:hidden;background:#05070a;color:#fff}
+.szene picture,.szene img{position:absolute;inset:0;width:100%;height:100%}
+.szene img{object-fit:cover;object-position:50% 30%}
+.szene-text{position:absolute;left:38.8%;top:19%;right:4%}
+.szene .kicker{font-size:clamp(13px,1.15vw,24px);letter-spacing:.22em;display:block;text-shadow:0 1px 14px rgba(0,0,0,.7)}
+.szene h1{font-family:var(--kopf);font-size:clamp(40px,min(5.3vw,9.6vh),110px);font-weight:700;text-transform:uppercase;line-height:.9;margin:.35em 0 0;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.szene h1 em{display:block;font-style:normal;color:#19B8FF}
+.szene .kicker{color:#19B8FF}
+@media (max-aspect-ratio:1/1){
+  .szene{height:auto;min-height:0;max-height:none;aspect-ratio:1.13/1}
+  .szene img{object-position:50% 0}
+  .szene-text{left:7%;right:5%;top:12%}
+  .szene .kicker{font-size:clamp(9px,2.5vw,17px);letter-spacing:.14em}
+  .szene h1{font-size:clamp(26px,7.8vw,60px);margin-top:.3em}
+}
+</style>
+</head>
 <body>
 <script>document.documentElement.classList.replace('no-js','js')</script>
 
@@ -659,6 +678,11 @@ html body h2{-webkit-hyphens:manual;hyphens:manual}   /* V6 24.11: keine Silbent
 
 <main id="top">
 <!-- ============ HERO ============ -->
+<section class="szene" aria-label="Kalvaro Automobile">
+<picture><img src="img/szene.jpg" alt="Nachts in der Garage: Das Tor mit blauem Licht hebt sich, dahinter wartet ein Sportwagen" width="2400" height="1500" fetchpriority="high" decoding="async"></picture>
+<div class="szene-text"><div class="kicker">Garage · Sportwagen · Heerbrugg SG</div><h1>Fahren mit <em>Leidenschaft.</em></h1></div>
+</section>
+<script>(function(){var k=document.querySelector('.kopf');function s(){if(k)document.documentElement.style.setProperty('--kh',k.offsetHeight+'px')}s();addEventListener('resize',s)})();</script>
 <div class="tor-lauf">
 <section class="hero" aria-label="Kalvaro Automobile">
  <div class="buehne" id="buehne">
@@ -1008,7 +1032,7 @@ var tor=D.getElementById('tor'), himg=D.getElementById('hero-img');
 var lam=D.getElementById('vorhang'), laufWeg=D.getElementById('lauf-weg'), torDias=tor.querySelector('.dias');
 /* 23.11 (4): Solange das Tor nicht ganz offen ist, steht die Seite still. Rad, Trackpad und Finger heben nur das Tor;
    der Rest der Geste (Trägheit) wird geschluckt. Danach scrollt die Seite normal, beginnend mit dem Auto. */
-var torG=reduce?1:0, torZu=!reduce, nachlauf=false, wLetzt=0, offenZeit=0, animT=0, fZiehen=false, fY=0, fSperre=false;
+var torG=1, torZu=false,   /* 20.12: Jalousie nicht mehr auf dem ersten Bildschirm – Seite scrollt sofort */ nachlauf=false, wLetzt=0, offenZeit=0, animT=0, fZiehen=false, fY=0, fSperre=false;
 function jetzt(){ return (window.performance&&performance.now)?performance.now():Date.now(); }
 function torSetz(){
   var p=torG, e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;

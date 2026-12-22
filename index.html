@@ -773,5 +773,9 @@ if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);els
 .auto:hover::after{content:"";display:block;position:absolute;inset:0 0 -4px 0;width:auto;height:auto;z-index:-1;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;opacity:1;transform:none;animation:none;pointer-events:auto}
 }
 </style>
+<script id="mitternacht-22-12">/* Seite über Mitternacht offen: beim Zurückkommen frisch laden, damit «heute» stimmt; Eingetipptes bleibt */
+(function(){function t(){try{return new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Zurich'})}catch(e){return new Date().toDateString()}}var a=t();
+function p(){if(document.hidden||t()===a)return;if([].some.call(document.querySelectorAll('input,textarea'),function(e){return !/^(checkbox|radio|hidden|submit|button|range)$/.test(e.type)&&e.value&&e.value!==e.defaultValue}))return;a=t();location.reload()}
+document.addEventListener('visibilitychange',p);addEventListener('pageshow',p)})();</script>
 </body>
 </html>
